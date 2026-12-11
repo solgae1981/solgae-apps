@@ -369,6 +369,16 @@
       "  background: var(--sa-current-bg);",
       "  color: var(--sa-current-text);",
       "}",
+      ".solgae-app-status-note {",
+      "  margin: 0;",
+      "  align-self: flex-start;",
+      "  font-size: 0.88rem;",
+      "  font-weight: 700;",
+      "  padding: 3px 10px;",
+      "  border-radius: 999px;",
+      "  background: var(--sa-current-bg);",
+      "  color: var(--sa-current-text);",
+      "}",
       ".solgae-app-meta {",
       "  margin: 0;",
       "  font-size: 0.88rem;",
@@ -626,25 +636,42 @@
 
       card.appendChild(h3);
 
-      var statusText = isCurrent ? "현재 사용 중" : prog.statusLabel || "";
       var updatedText = prog.updatedDisplay ? "최종 갱신: " + prog.updatedDisplay : "";
-      if (statusText || updatedText) {
-        var meta = document.createElement("p");
-        meta.className = "solgae-app-meta";
-        meta.setAttribute("role", "text");
-        if (statusText) {
-          var stBadge = document.createElement("span");
-          stBadge.className = "solgae-app-badge-status";
-          stBadge.textContent = "(" + statusText + ")";
-          meta.appendChild(stBadge);
-        }
-        if (statusText && updatedText) {
-          meta.appendChild(document.createTextNode(" "));
-        }
+      if (isComingSoon) {
+        var comingNote = document.createElement("p");
+        comingNote.className = "solgae-app-status-note";
+        comingNote.textContent =
+          prog.statusLabel && prog.statusLabel !== "준비중"
+            ? prog.statusLabel
+            : "현재 준비중입니다.";
+        card.appendChild(comingNote);
+
         if (updatedText) {
-          meta.appendChild(document.createTextNode(updatedText));
+          var comingMeta = document.createElement("p");
+          comingMeta.className = "solgae-app-meta";
+          comingMeta.textContent = updatedText;
+          card.appendChild(comingMeta);
         }
-        card.appendChild(meta);
+      } else {
+        var statusText = isCurrent ? "현재 사용 중" : prog.statusLabel || "";
+        if (statusText || updatedText) {
+          var meta = document.createElement("p");
+          meta.className = "solgae-app-meta";
+          meta.setAttribute("role", "text");
+          if (statusText) {
+            var stBadge = document.createElement("span");
+            stBadge.className = "solgae-app-badge-status";
+            stBadge.textContent = "(" + statusText + ")";
+            meta.appendChild(stBadge);
+          }
+          if (statusText && updatedText) {
+            meta.appendChild(document.createTextNode(" "));
+          }
+          if (updatedText) {
+            meta.appendChild(document.createTextNode(updatedText));
+          }
+          card.appendChild(meta);
+        }
       }
 
       if (Array.isArray(prog.features) && prog.features.length > 0) {
@@ -772,7 +799,7 @@
   }
 
   global.SolgaeApps = {
-    version: "1.2.0",
+    version: "1.3.0",
     DEFAULT_BASE_URL: DEFAULT_BASE_URL,
     render: render,
     deriveTheme: deriveTheme,
