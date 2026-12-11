@@ -322,11 +322,18 @@
       "  display: block;",
       "}",
       ".solgae-app-link {",
+      "  display: inline-flex;",
+      "  flex-wrap: wrap;",
+      "  align-items: center;",
+      "  gap: 6px 8px;",
       "  color: var(--sa-link);",
+      "  text-decoration: none;",
+      "  border-radius: 6px;",
+      "}",
+      ".solgae-app-link-title {",
       "  text-decoration: underline;",
       "  text-underline-offset: 3px;",
       "  text-decoration-thickness: 1.5px;",
-      "  border-radius: 4px;",
       "}",
       ".solgae-app-link:hover {",
       "  color: var(--sa-link-hover);",
@@ -334,6 +341,12 @@
       ".solgae-app-link:focus-visible {",
       "  outline: 3px solid var(--sa-focus);",
       "  outline-offset: 2px;",
+      "}",
+      ".solgae-app-heading-inner {",
+      "  display: inline-flex;",
+      "  flex-wrap: wrap;",
+      "  align-items: center;",
+      "  gap: 6px 8px;",
       "}",
       ".solgae-app-title-text {",
       "  color: var(--sa-text-primary);",
@@ -347,9 +360,11 @@
       "  color: var(--sa-badge-text);",
       "}",
       ".solgae-app-badge-status {",
+      "  display: inline;",
       "  font-size: 0.84rem;",
       "  font-weight: 700;",
       "  padding: 2px 8px;",
+      "  margin-right: 6px;",
       "  border-radius: 999px;",
       "  background: var(--sa-current-bg);",
       "  color: var(--sa-current-text);",
@@ -357,6 +372,7 @@
       ".solgae-app-meta {",
       "  margin: 0;",
       "  font-size: 0.88rem;",
+      "  line-height: 1.6;",
       "  color: var(--sa-text-secondary);",
       "}",
       ".solgae-app-features {",
@@ -553,12 +569,13 @@
 
       var isCurrent = Boolean(currentAppId && prog.id === currentAppId);
       var isComingSoon = prog.status === "coming_soon" || !prog.url;
+      var headingLabel = prog.type ? prog.name + ", " + prog.type : prog.name;
 
       if (!isCurrent && !isComingSoon && prog.url) {
         var a = document.createElement("a");
         a.className = "solgae-app-link";
         a.rel = "noopener noreferrer";
-        a.textContent = prog.name;
+        a.setAttribute("aria-label", headingLabel);
         if (options && typeof options.onOpenExternal === "function") {
           a.href = prog.url;
           a.target = "_blank";
@@ -572,39 +589,61 @@
           a.href = prog.url;
           a.target = "_blank";
         }
+
+        var linkTitleSpan = document.createElement("span");
+        linkTitleSpan.className = "solgae-app-link-title";
+        linkTitleSpan.setAttribute("aria-hidden", "true");
+        linkTitleSpan.textContent = prog.name;
+        a.appendChild(linkTitleSpan);
+
+        if (prog.type) {
+          var linkTypeSpan = document.createElement("span");
+          linkTypeSpan.className = "solgae-app-type";
+          linkTypeSpan.setAttribute("aria-hidden", "true");
+          linkTypeSpan.textContent = "[" + prog.type + "]";
+          a.appendChild(linkTypeSpan);
+        }
         h3.appendChild(a);
       } else {
+        h3.setAttribute("aria-label", headingLabel);
+        var headingInner = document.createElement("span");
+        headingInner.className = "solgae-app-heading-inner";
+        headingInner.setAttribute("aria-hidden", "true");
+
         var titleSpan = document.createElement("span");
         titleSpan.className = "solgae-app-title-text";
         titleSpan.textContent = prog.name;
-        h3.appendChild(titleSpan);
-      }
+        headingInner.appendChild(titleSpan);
 
-      if (prog.type) {
-        var typeSpan = document.createElement("span");
-        typeSpan.className = "solgae-app-type";
-        typeSpan.textContent = "[" + prog.type + "]";
-        h3.appendChild(typeSpan);
-      }
-
-      if (isCurrent) {
-        var curBadge = document.createElement("span");
-        curBadge.className = "solgae-app-badge-status";
-        curBadge.textContent = "(현재 사용 중)";
-        h3.appendChild(curBadge);
-      } else if (prog.statusLabel) {
-        var stBadge = document.createElement("span");
-        stBadge.className = "solgae-app-badge-status";
-        stBadge.textContent = "(" + prog.statusLabel + ")";
-        h3.appendChild(stBadge);
+        if (prog.type) {
+          var typeSpan = document.createElement("span");
+          typeSpan.className = "solgae-app-type";
+          typeSpan.textContent = "[" + prog.type + "]";
+          headingInner.appendChild(typeSpan);
+        }
+        h3.appendChild(headingInner);
       }
 
       card.appendChild(h3);
 
-      if (prog.updatedDisplay) {
+      var statusText = isCurrent ? "현재 사용 중" : prog.statusLabel || "";
+      var updatedText = prog.updatedDisplay ? "최종 갱신: " + prog.updatedDisplay : "";
+      if (statusText || updatedText) {
         var meta = document.createElement("p");
         meta.className = "solgae-app-meta";
-        meta.textContent = "최종 갱신: " + prog.updatedDisplay;
+        meta.setAttribute("role", "text");
+        if (statusText) {
+          var stBadge = document.createElement("span");
+          stBadge.className = "solgae-app-badge-status";
+          stBadge.textContent = "(" + statusText + ")";
+          meta.appendChild(stBadge);
+        }
+        if (statusText && updatedText) {
+          meta.appendChild(document.createTextNode(" "));
+        }
+        if (updatedText) {
+          meta.appendChild(document.createTextNode(updatedText));
+        }
         card.appendChild(meta);
       }
 
@@ -733,7 +772,7 @@
   }
 
   global.SolgaeApps = {
-    version: "1.1.0",
+    version: "1.2.0",
     DEFAULT_BASE_URL: DEFAULT_BASE_URL,
     render: render,
     deriveTheme: deriveTheme,
