@@ -1,0 +1,87 @@
+{
+  "baseUrl": "https://solgae1981.github.io/solgae-apps/",
+  "sourceText": "본문.txt",
+  "outputJson": "data/apps.json",
+  "programs": [
+    {
+      "id": "badingi",
+      "name": "바딩이",
+      "status": "coming_soon",
+      "statusLabel": "준비중",
+      "url": null,
+      "icon": "icons/badingi.png",
+      "localRepo": "../badingi",
+      "iconSource": "../badingi/web/solgae-icon.png",
+      "versionSource": {
+        "type": "file",
+        "path": "VERSION",
+        "prefix": "v"
+      },
+      "defaultVersion": "v2026.12.10.1"
+    },
+    {
+      "id": "piago",
+      "name": "피아고",
+      "status": "active",
+      "statusLabel": null,
+      "url": "https://solgae1981.github.io/piago/",
+      "icon": "icons/piago.svg",
+      "localRepo": "../피아고",
+      "iconSource": "../피아고/icon.svg",
+      "versionSource": {
+        "type": "html_meta",
+        "path": "index.html",
+        "metaName": "app-version"
+      },
+      "defaultVersion": "v2.0"
+    },
+    {
+      "id": "tuning-haning",
+      "name": "튜닝하닝",
+      "status": "active",
+      "statusLabel": null,
+      "url": "https://solgae1981.github.io/tuning-haning/",
+      "icon": "icons/tuning-haning.svg",
+      "localRepo": "../튜닝하닝",
+      "iconSource": "../튜닝하닝/icon.svg",
+      "versionSource": {
+        "type": "html_meta",
+        "path": "index.html",
+        "metaName": "app-version"
+      },
+      "defaultVersion": "v0.4"
+    },
+    {
+      "id": "pitch-game",
+      "name": "뭔데음감",
+      "status": "active",
+      "statusLabel": null,
+      "url": "https://solgae1981.github.io/pitch-game/",
+      "icon": "icons/pitch-game.svg",
+      "localRepo": "../뭔데음감",
+      "iconSource": "../뭔데음감/icon.svg",
+      "versionSource": {
+        "type": "html_meta",
+        "path": "index.html",
+        "metaName": "app-version"
+      },
+      "defaultVersion": "v1.4"
+    },
+    {
+      "id": "chord-capture",
+      "name": "코드 캡처",
+      "status": "active",
+      "statusLabel": null,
+      "url": "https://solgae1981.github.io/chord-capture/",
+      "icon": "icons/chord-capture.svg",
+      "localRepo": "../코드 캡처",
+      "iconSource": "../코드 캡처/icon.svg",
+      "versionSource": {
+        "type": "html_meta",
+        "path": "index.html",
+        "metaName": "app-version"
+      },
+      "defaultVersion": "v1.0"
+    }
+  ]
+}

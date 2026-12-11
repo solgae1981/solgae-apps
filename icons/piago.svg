@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b2436" />
+      <stop offset="100%" stop-color="#2c4c7e" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0c770" />
+      <stop offset="100%" stop-color="#c58b2b" />
+    </linearGradient>
+    <radialGradient id="noteGlow" cx="50%" cy="40%" r="42%">
+      <stop offset="0%" stop-color="#f0c770" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#f0c770" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)" />
+  <rect x="3" y="3" width="122" height="122" rx="25" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5" />
+  <circle cx="64" cy="36" r="36" fill="url(#noteGlow)" />
+
+  <!-- 상단 음표 모티프 -->
+  <path d="M51.8 21.6 Q51.8 19.6 53.8 19.3 L83.6 14.9 Q85.6 14.6 85.6 16.6 L85.6 21.8 L51.8 26.8 Z" fill="url(#gold)" />
+  <rect x="51.8" y="20.4" width="3.8" height="24.6" rx="1.6" fill="url(#gold)" />
+  <rect x="81.8" y="15.4" width="3.8" height="24.6" rx="1.6" fill="url(#gold)" />
+  <ellipse cx="49" cy="46" rx="7.2" ry="5.3" transform="rotate(-20 49 46)" fill="url(#gold)" />
+  <ellipse cx="79" cy="41" rx="7.2" ry="5.3" transform="rotate(-20 79 41)" fill="url(#gold)" />
+
+  <!-- 하단 피아노 건반 (도-레-미-파-솔 5건반 + 2+1 검은건반) -->
+  <rect x="18" y="62" width="92" height="48" rx="9" fill="#fbf9f4" />
+  <line x1="36.4" y1="62" x2="36.4" y2="110" stroke="#d9d2c5" stroke-width="1.8" />
+  <line x1="54.8" y1="62" x2="54.8" y2="110" stroke="#d9d2c5" stroke-width="1.8" />
+  <line x1="73.2" y1="62" x2="73.2" y2="110" stroke="#d9d2c5" stroke-width="1.8" />
+  <line x1="91.6" y1="62" x2="91.6" y2="110" stroke="#d9d2c5" stroke-width="1.8" />
+  <path d="M30.4 62 H42.4 V88.2 Q42.4 91 39.6 91 H33.2 Q30.4 91 30.4 88.2 Z" fill="#18202c" />
+  <path d="M48.8 62 H60.8 V88.2 Q60.8 91 58.0 91 H51.6 Q48.8 91 48.8 88.2 Z" fill="#18202c" />
+  <path d="M85.6 62 H97.6 V88.2 Q97.6 91 94.8 91 H88.4 Q85.6 91 85.6 88.2 Z" fill="url(#gold)" />
+</svg>
