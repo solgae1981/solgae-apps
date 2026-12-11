@@ -483,9 +483,10 @@
         img.className = "solgae-app-icon";
         img.src = resolveAssetUrl(baseUrl, prog.icon);
         img.alt = "";
+        img.width = 28;
+        img.height = 28;
         img.setAttribute("aria-hidden", "true");
         img.decoding = "async";
-        img.loading = "lazy";
         h3.appendChild(img);
       }
 
