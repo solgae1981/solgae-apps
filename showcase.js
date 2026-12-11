@@ -4,6 +4,36 @@
   var DEFAULT_BASE_URL = "https://solgae1981.github.io/solgae-apps/";
   var CACHE_KEY = "solgae_apps_catalog_cache_v1";
   var STYLE_ID = "solgae-apps-shared-styles";
+  var HEADING_ID = "solgae-apps-heading";
+
+  function isIOSDevice() {
+    var nav = global.navigator || {};
+    var ua = nav.userAgent || "";
+    if (/iPad|iPhone|iPod/i.test(ua)) return true;
+    if (nav.platform === "MacIntel" && nav.maxTouchPoints > 1) return true;
+    return false;
+  }
+
+  function isStandaloneMode() {
+    var nav = global.navigator || {};
+    if (nav.standalone === true) return true;
+    if (global.matchMedia && global.matchMedia("(display-mode: standalone)").matches) {
+      return true;
+    }
+    return false;
+  }
+
+  function isIOSStandalone() {
+    return isIOSDevice() && isStandaloneMode();
+  }
+
+  function toSafariExternalUrl(url) {
+    if (!url || typeof url !== "string") return url;
+    if (/^https?:\/\//i.test(url)) {
+      return "x-safari-" + url;
+    }
+    return url;
+  }
 
   function clamp(v, min, max) {
     return Math.min(max, Math.max(min, v));
@@ -217,6 +247,7 @@
       "  font-family: var(--sa-font-family);",
       "  line-height: 1.65;",
       "  text-align: left;",
+      "  padding-bottom: max(8px, env(safe-area-inset-bottom));",
       "}",
       ".solgae-apps-root *, .solgae-apps-root *::before, .solgae-apps-root *::after {",
       "  box-sizing: border-box;",
@@ -343,6 +374,10 @@
       "  flex-wrap: wrap;",
       "  gap: 10px;",
       "}",
+      ".solgae-apps-actions--top {",
+      "  margin-top: 0;",
+      "  margin-bottom: 16px;",
+      "}",
       ".solgae-apps-btn {",
       "  appearance: none;",
       "  border: 1px solid var(--sa-border);",
@@ -436,16 +471,42 @@
     return baseUrl.replace(/\/+$/, "") + "/" + relPath.replace(/^\/+/, "");
   }
 
+  function createCloseActions(options, isTop) {
+    var actions = document.createElement("div");
+    actions.className = isTop
+      ? "solgae-apps-actions solgae-apps-actions--top"
+      : "solgae-apps-actions";
+    actions.setAttribute("role", "presentation");
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = isTop
+      ? "solgae-apps-btn solgae-apps-btn-secondary"
+      : "solgae-apps-btn";
+    closeBtn.textContent = (options && options.closeLabel) || "닫기";
+    closeBtn.addEventListener("click", function () {
+      options.onClose();
+    });
+    actions.appendChild(closeBtn);
+    return actions;
+  }
+
   function buildCatalogDom(root, catalog, options, fromCache) {
     root.innerHTML = "";
     var baseUrl = (options && options.baseUrl) || catalog.baseUrl || DEFAULT_BASE_URL;
     var currentAppId = (options && options.appId) || "";
+    var useSafariScheme = isIOSStandalone();
 
     var heading = document.createElement("h2");
+    heading.id = HEADING_ID;
     heading.className = "solgae-apps-heading";
     heading.tabIndex = -1;
     heading.textContent = catalog.title || "'솔개의 공방' 소개 페이지";
     root.appendChild(heading);
+
+    if (options && typeof options.onClose === "function") {
+      root.appendChild(createCloseActions(options, true));
+    }
 
     if (Array.isArray(catalog.intro) && catalog.intro.length > 0) {
       var introWrap = document.createElement("div");
@@ -496,15 +557,20 @@
       if (!isCurrent && !isComingSoon && prog.url) {
         var a = document.createElement("a");
         a.className = "solgae-app-link";
-        a.href = prog.url;
-        a.target = "_blank";
         a.rel = "noopener noreferrer";
         a.textContent = prog.name;
         if (options && typeof options.onOpenExternal === "function") {
+          a.href = prog.url;
+          a.target = "_blank";
           a.addEventListener("click", function (evt) {
             evt.preventDefault();
             options.onOpenExternal(prog.url);
           });
+        } else if (useSafariScheme) {
+          a.href = toSafariExternalUrl(prog.url);
+        } else {
+          a.href = prog.url;
+          a.target = "_blank";
         }
         h3.appendChild(a);
       } else {
@@ -560,20 +626,11 @@
     root.appendChild(list);
 
     if (options && typeof options.onClose === "function") {
-      var actions = document.createElement("div");
-      actions.className = "solgae-apps-actions";
-      actions.setAttribute("role", "presentation");
-
-      var closeBtn = document.createElement("button");
-      closeBtn.type = "button";
-      closeBtn.className = "solgae-apps-btn";
-      closeBtn.textContent = options.closeLabel || "닫기";
-      closeBtn.addEventListener("click", function () {
-        options.onClose();
-      });
-      actions.appendChild(closeBtn);
-      root.appendChild(actions);
+      root.appendChild(createCloseActions(options, false));
     }
+
+    // 동적 목록 렌더링 직후 iOS WebKit 접근성 트리가 전체 문서 끝 위치를 다시 계산하도록 레이아웃 확정
+    void root.offsetHeight;
 
     return heading;
   }
@@ -587,11 +644,11 @@
     var dataUrl = options.dataUrl || resolveAssetUrl(baseUrl, "data/apps.json");
 
     var root = container.querySelector(".solgae-apps-root");
-    if (!root) {
+    if (!root || root.tagName.toLowerCase() !== "section") {
       container.innerHTML = "";
-      root = document.createElement("div");
+      root = document.createElement("section");
       root.className = "solgae-apps-root";
-      root.setAttribute("role", "presentation");
+      root.setAttribute("aria-labelledby", HEADING_ID);
       container.appendChild(root);
     }
 
@@ -600,10 +657,15 @@
 
     root.innerHTML = "";
     var loadingHeading = document.createElement("h2");
+    loadingHeading.id = HEADING_ID;
     loadingHeading.className = "solgae-apps-heading";
     loadingHeading.tabIndex = -1;
     loadingHeading.textContent = "'솔개의 공방' 소개 페이지";
     root.appendChild(loadingHeading);
+
+    if (typeof options.onClose === "function") {
+      root.appendChild(createCloseActions(options, true));
+    }
 
     var loadingMsg = document.createElement("p");
     loadingMsg.className = "solgae-apps-status";
@@ -620,10 +682,15 @@
       .catch(function () {
         root.innerHTML = "";
         var errHeading = document.createElement("h2");
+        errHeading.id = HEADING_ID;
         errHeading.className = "solgae-apps-heading";
         errHeading.tabIndex = -1;
         errHeading.textContent = "'솔개의 공방' 소개 페이지";
         root.appendChild(errHeading);
+
+        if (typeof options.onClose === "function") {
+          root.appendChild(createCloseActions(options, true));
+        }
 
         var errMsg = document.createElement("p");
         errMsg.className = "solgae-apps-status";
@@ -660,14 +727,17 @@
         }
 
         root.appendChild(actions);
+        void root.offsetHeight;
         return errHeading;
       });
   }
 
   global.SolgaeApps = {
-    version: "1.0.0",
+    version: "1.1.0",
     DEFAULT_BASE_URL: DEFAULT_BASE_URL,
     render: render,
     deriveTheme: deriveTheme,
+    isIOSStandalone: isIOSStandalone,
+    toSafariExternalUrl: toSafariExternalUrl,
   };
 })(window);
