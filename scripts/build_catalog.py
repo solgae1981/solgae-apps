@@ -231,7 +231,7 @@ def check_links(items: list[dict]) -> list[str]:
 
 
 def sync_source_file(source_path: Path, item_map: dict[str, dict]) -> bool:
-    original = read_text_auto(source_path)
+    original = read_text_auto(source_path).replace("\r\r\n", "\r\n")
     lines = original.splitlines()
     new_lines: list[str] = []
     current_name: str | None = None
@@ -257,7 +257,8 @@ def sync_source_file(source_path: Path, item_map: dict[str, dict]) -> bool:
         new_lines.append(line)
 
     if changed:
-        source_path.write_text("\r\n".join(new_lines) + "\r\n", encoding="utf-8")
+        with source_path.open("w", encoding="utf-8", newline="\r\n") as fp:
+            fp.write("\n".join(new_lines) + "\n")
     return changed
 
 
