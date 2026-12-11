@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T04:28:32+09:00",
+  "generatedAt": "2026-12-12T04:36:32+09:00",
   "baseUrl": "https://solgae1981.github.io/solgae-apps/",
   "title": "'솔개의 공방' 소개 페이지",
   "intro": [
@@ -34,9 +34,9 @@
       "statusLabel": null,
       "url": "https://solgae1981.github.io/piago/",
       "icon": "icons/piago.svg",
-      "updatedDate": "2026.12.11",
+      "updatedDate": "2026.12.12",
       "version": "v2.0",
-      "updatedDisplay": "2026.12.11 (v2.0)",
+      "updatedDisplay": "2026.12.12 (v2.0)",
       "features": [
         "텍스트 파일로 작성한 악보를 첨부하여 멜로디로 재생해 볼 수 있습니다.",
         "첨부한 멜로디에 어울리는 코드 진행을 피아고가 만들어 줍니다.",
@@ -53,9 +53,9 @@
       "statusLabel": null,
       "url": "https://solgae1981.github.io/tuning-haning/",
       "icon": "icons/tuning-haning.svg",
-      "updatedDate": "2026.12.11",
+      "updatedDate": "2026.12.12",
       "version": "v0.4",
-      "updatedDisplay": "2026.12.11 (v0.4)",
+      "updatedDisplay": "2026.12.12 (v0.4)",
       "features": [
         "사용자가 기타 줄을 튕기면 그 소리를 듣고 음성으로 조율을 도와주는 프로그램입니다.",
         "통기타와 일렉기타의 조율을 지원합니다."
@@ -69,9 +69,9 @@
       "statusLabel": null,
       "url": "https://solgae1981.github.io/pitch-game/",
       "icon": "icons/pitch-game.svg",
-      "updatedDate": "2026.12.11",
+      "updatedDate": "2026.12.12",
       "version": "v1.4",
-      "updatedDisplay": "2026.12.11 (v1.4)",
+      "updatedDisplay": "2026.12.12 (v1.4)",
       "features": [
         "청음 감각을 길러주는 게임 형식의 프로그램입니다.",
         "하나의 음만 듣거나 동시에 울리는 화음을 듣거나 사용자가 선택할 수 있습니다.",
@@ -87,9 +87,9 @@
       "statusLabel": null,
       "url": "https://solgae1981.github.io/chord-capture/",
       "icon": "icons/chord-capture.svg",
-      "updatedDate": "2026.12.11",
+      "updatedDate": "2026.12.12",
       "version": "v1.0",
-      "updatedDisplay": "2026.12.11 (v1.0)",
+      "updatedDisplay": "2026.12.12 (v1.0)",
       "features": [
         "음원파일이나 음악영상을 첨부하여 곡의 코드 진행을 분석합니다.",
         "조성, 박자, 코드진행을 분석하고 결과를 텍스트 파일로 저장합니다.",
